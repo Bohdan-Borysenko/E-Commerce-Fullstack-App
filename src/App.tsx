@@ -38,7 +38,6 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/signup" element={<SignUp />} />
-            {/* Динамический роут для страницы товара */}
             <Route path="/product/:id" element={<ProductDetails />} />
           </Routes>
         </main>

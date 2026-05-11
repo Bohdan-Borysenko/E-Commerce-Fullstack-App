@@ -5,13 +5,13 @@
     transform: translateX(0);
   }
   100% {
-    /* Мы сдвигаем ленту ровно на половину её общей ширины */
+
     transform: translateX(-50%);
   }
 }
 
 .custom-marquee {
-  display: inline-flex; /* Очень важно для корректного расчета ширины */
+  display: inline-flex; 
   animation: marqueeScroll 20s linear infinite;
-  will-change: transform; /* Подсказка браузеру для плавности */
+  will-change: transform; 
 }

@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { useCartStore } from '../store/useCartStore';
 import { Star, Truck, RefreshCw } from 'lucide-react';
 
-// Временно храним данные здесь, пока нет бэкенда
 const products = [
   {
     id: 1,
@@ -47,10 +46,8 @@ const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
   const addToCart = useCartStore((state) => state.addToCart);
 
-  // Ищем товар по ID из URL
   const product = products.find((p) => p.id === Number(id));
 
-  // Если товар не найден (например, ввели вручную несуществующий ID)
   if (!product) {
     return (
       <div className="py-20 text-center">
@@ -67,7 +64,6 @@ const ProductDetails = () => {
 
   return (
     <div className="py-20 flex flex-col md:flex-row gap-20">
-      {/* Левая колонка: Изображение */}
       <div className="flex-1 bg-gray-100 p-10 rounded flex items-center justify-center min-h-[400px]">
         <img 
           src={product.image} 
@@ -76,7 +72,6 @@ const ProductDetails = () => {
         />
       </div>
 
-      {/* Правая колонка: Информация */}
       <div className="flex-1 flex flex-col">
         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
         
@@ -101,7 +96,6 @@ const ProductDetails = () => {
           {product.description}
         </p>
 
-        {/* Кнопка покупки */}
         <div className="mb-10">
           <button 
             onClick={() => addToCart(product)}
@@ -111,7 +105,6 @@ const ProductDetails = () => {
           </button>
         </div>
 
-        {/* Инфо-блок */}
         <div className="border border-gray-300 rounded overflow-hidden">
           <div className="flex items-center gap-4 p-4 border-b border-gray-300">
             <Truck size={30} />

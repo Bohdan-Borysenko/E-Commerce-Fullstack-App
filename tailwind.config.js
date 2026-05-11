@@ -9,7 +9,6 @@ export default {
       colors: {
         primary: "#DB4444",
       },
-      // Настройка анимации для бесконечной ленты
       animation: {
         marquee: 'marquee 25s linear infinite', 
       },

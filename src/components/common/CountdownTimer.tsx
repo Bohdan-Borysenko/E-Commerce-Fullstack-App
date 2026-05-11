@@ -8,7 +8,7 @@ const CountdownTimer = () => {
       setTime(prev => {
         if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
         if (prev.minutes > 0) return { ...prev, minutes: 59, seconds: 59 };
-        return prev; // Упрощенно
+        return prev; 
       });
     }, 1000);
     return () => clearInterval(timer);

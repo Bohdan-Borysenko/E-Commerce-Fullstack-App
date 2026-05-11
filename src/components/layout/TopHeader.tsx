@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 const TopHeader = () => {
   const { t, i18n } = useTranslation();
-  // Состояние: открыто меню или нет
   const [isOpen, setIsOpen] = useState(false);
 
   const languages = [
@@ -13,7 +12,7 @@ const TopHeader = () => {
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
-    setIsOpen(false); // Закрываем меню после выбора
+    setIsOpen(false); 
   };
 
   return (
@@ -25,7 +24,6 @@ const TopHeader = () => {
           <a href="#" className="font-bold underline ml-2">{t('topHeader.shopNow')}</a>
         </div>
         
-        {/* Контейнер выпадающего списка */}
         <div className="relative">
           <div 
             className="flex items-center gap-1 cursor-pointer hover:text-gray-300 transition"
@@ -40,7 +38,6 @@ const TopHeader = () => {
             </svg>
           </div>
 
-          {/* Само выпадающее меню */}
           {isOpen && (
             <div className="absolute right-0 mt-2 w-32 bg-white text-black rounded shadow-lg border border-gray-200 overflow-hidden">
               {languages.map((lang) => (

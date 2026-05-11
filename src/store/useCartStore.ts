@@ -11,14 +11,14 @@ interface CartItem {
 
 interface CartStore {
   cart: CartItem[];
-  searchQuery: string; // Для живого поиска
-  setSearchQuery: (query: string) => void; // Функция обновления поиска
+  searchQuery: string; 
+  setSearchQuery: (query: string) => void; 
   addToCart: (product: any) => void;
-  decrementQuantity: (id: number) => void; // "Минус" товар
-  removeItem: (id: number) => void; // Удалить всю позицию
+  decrementQuantity: (id: number) => void; 
+  removeItem: (id: number) => void; 
   clearCart: () => void;
   getTotalItems: () => number;
-  getCartTotal: () => number; // Общая сумма в $
+  getCartTotal: () => number; 
 }
 
 export const useCartStore = create<CartStore>()(
@@ -27,10 +27,8 @@ export const useCartStore = create<CartStore>()(
       cart: [],
       searchQuery: '',
 
-      // 1. Поиск
       setSearchQuery: (query) => set({ searchQuery: query }),
 
-      // 2. Добавление (Плюс)
       addToCart: (product) => {
         set((state) => {
           const existingItem = state.cart.find((item) => item.id === product.id);
@@ -45,7 +43,6 @@ export const useCartStore = create<CartStore>()(
         });
       },
 
-      // 3. Уменьшение (Минус)
       decrementQuantity: (id) => set((state) => ({
         cart: state.cart.map((item) =>
           item.id === id && item.quantity > 1
@@ -54,20 +51,17 @@ export const useCartStore = create<CartStore>()(
         ),
       })),
 
-      // 4. Удаление
       removeItem: (id) => set((state) => ({
         cart: state.cart.filter((item) => item.id !== id),
       })),
 
       clearCart: () => set({ cart: [] }),
 
-      // Подсчет количества штук
       getTotalItems: () => {
         const { cart } = get();
         return cart.reduce((total, item) => total + item.quantity, 0);
       },
 
-      // Подсчет итоговой суммы
       getCartTotal: () => {
         const { cart } = get();
         return cart.reduce((total, item) => total + item.price * item.quantity, 0);

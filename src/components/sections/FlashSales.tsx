@@ -23,10 +23,8 @@ const products: Product[] = [
 const FlashSales = () => {
   const [time, setTime] = useState({ days: 3, hours: 23, minutes: 19, seconds: 56 });
 
-  // 2. Достаем поисковый запрос из Zustand
   const searchQuery = useCartStore((state) => state.searchQuery);
 
-  // 3. ФИЛЬТРАЦИЯ: создаем новый массив на основе поиска
   const filteredProducts = products.filter(product =>
     product.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -56,7 +54,6 @@ const FlashSales = () => {
       <div className="flex flex-wrap items-end gap-12 md:gap-20 mb-10">
         <h2 className="text-4xl font-bold tracking-wider">Flash Sales</h2>
         
-        {/* Таймер оставляем без изменений */}
         <div className="flex gap-4 items-center">
           {[
             { label: 'Days', val: time.days },
@@ -79,7 +76,6 @@ const FlashSales = () => {
         </div>
       </div>
 
-      {/* 4. ОБНОВЛЕННАЯ СЕТКА: используем filteredProducts вместо products */}
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300">
           {filteredProducts.map(product => (

@@ -1,4 +1,4 @@
-import { useState } from 'react'; // Добавили для управления меню
+import { useState } from 'react'; 
 import { Search, Heart, ShoppingCart, User, ShoppingBag, XCircle, Star, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCartStore } from '../../store/useCartStore'; 
@@ -6,9 +6,8 @@ import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const { t } = useTranslation();
-  const [isProfileOpen, setIsProfileOpen] = useState(false); // Состояние для меню профиля
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
-  // Подключаемся к стору: берем количество товаров и функцию поиска
   const totalItems = useCartStore((state) => state.getTotalItems());
   const setSearchQuery = useCartStore((state) => state.setSearchQuery);
   const searchQuery = useCartStore((state) => state.searchQuery);
@@ -20,7 +19,6 @@ const Navbar = () => {
     { name: 'Sign Up', path: '/signup' },
   ];
 
-  // Список пунктов меню профиля
   const profileMenu = [
     { name: 'Manage My Account', icon: <User size={20} />, path: '/account' },
     { name: 'My Order', icon: <ShoppingBag size={20} />, path: '/orders' },
@@ -49,12 +47,11 @@ const Navbar = () => {
 
         <div className="flex items-center gap-6">
           
-          {/* ПОИСК: теперь он работает! */}
           <div className="relative hidden lg:block">
             <input 
               type="text" 
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)} // Передаем текст в стор
+              onChange={(e) => setSearchQuery(e.target.value)} 
               placeholder="What are you looking for?" 
               className="bg-gray-100 rounded py-2 px-4 pr-10 text-sm focus:outline-none w-64 border border-transparent focus:border-gray-300 transition"
             />
@@ -73,7 +70,6 @@ const Navbar = () => {
                )}
             </Link>
 
-            {/* МЕНЮ ПРОФИЛЯ */}
             <div className="relative">
               <button 
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
@@ -85,7 +81,7 @@ const Navbar = () => {
               {isProfileOpen && (
                 <div 
                   className="absolute right-0 mt-2 w-56 bg-black/80 backdrop-blur-md text-white rounded-md py-4 z-50 shadow-xl"
-                  onMouseLeave={() => setIsProfileOpen(false)} // Закрываем, когда уводим мышку
+                  onMouseLeave={() => setIsProfileOpen(false)} 
                 >
                   {profileMenu.map((item) => (
                     <Link 

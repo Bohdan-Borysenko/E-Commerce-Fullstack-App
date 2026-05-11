@@ -7,7 +7,6 @@ const Checkout = () => {
 
   return (
     <div className="py-20">
-      {/* Хлебные крошки */}
       <div className="text-sm text-gray-500 mb-10">
         Account / My Account / CheckOut
       </div>
@@ -15,7 +14,6 @@ const Checkout = () => {
       <h2 className="text-4xl font-medium mb-10">Billing Details</h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-        {/* Левая колонка: Форма */}
         <form className="flex flex-col gap-8">
           {[
             { label: 'First Name*', type: 'text' },
@@ -34,8 +32,6 @@ const Checkout = () => {
             </div>
           ))}
         </form>
-
-        {/* Правая колонка: Итог заказа */}
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
             {cart.map((item) => (

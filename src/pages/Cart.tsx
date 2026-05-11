@@ -3,7 +3,6 @@ import { Trash2, ChevronUp, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Cart = () => {
-  // 1. Обновляем деструктуризацию (используем новые имена из стора)
   const { 
     cart, 
     removeItem, 
@@ -13,7 +12,6 @@ const Cart = () => {
     getCartTotal 
   } = useCartStore();
 
-  // Итоговую сумму теперь берем напрямую из стора
   const subtotal = getCartTotal();
 
   if (cart.length === 0) {
@@ -44,7 +42,6 @@ const Cart = () => {
         {cart.map((item) => (
           <div key={item.id} className="grid grid-cols-4 items-center bg-white shadow-sm p-6 rounded relative group">
             <div className="flex items-center gap-4">
-               {/* Используем removeItem вместо removeFromCart */}
                <button 
                 onClick={() => removeItem(item.id)}
                 className="absolute top-4 left-4 bg-[#DB4444] text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition z-10"
@@ -60,14 +57,12 @@ const Cart = () => {
             <div className="flex items-center border border-gray-300 rounded w-20 px-2 py-1 justify-between">
               <span className="tabular-nums">{item.quantity}</span>
               <div className="flex flex-col">
-                {/* Плюс — это addToCart */}
                 <button 
                   onClick={() => addToCart(item)} 
                   className="hover:text-[#DB4444]"
                 >
                   <ChevronUp size={14} />
                 </button>
-                {/* Минус — это decrementQuantity */}
                 <button 
                   onClick={() => decrementQuantity(item.id)}
                   className="hover:text-[#DB4444]"
@@ -109,7 +104,6 @@ const Cart = () => {
             <span>Total:</span>
             <span>${subtotal}</span>
           </div>
-          {/* Ссылка на оформление заказа */}
           <Link 
             to="/checkout" 
             className="block text-center w-full bg-[#DB4444] text-white py-4 rounded hover:bg-[#c33a3a] transition font-medium"

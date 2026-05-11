@@ -39,7 +39,6 @@ const SignUp = () => {
 
   return (
     <div className="py-16 flex flex-col lg:flex-row items-center gap-20">
-      {/* Левая часть с картинкой (можно оставить пустой блок или вставить img) */}
       <div className="hidden lg:block w-3/5 bg-[#CBE4E8] rounded-r-md min-h-[600px]">
          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=1000" alt="side" className="w-full h-full object-cover" />
       </div>
@@ -49,7 +48,6 @@ const SignUp = () => {
         <p className="mb-10">Enter your details below</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-          {/* Поле Имени */}
           <div>
             <input 
               type="text" 
@@ -60,7 +58,6 @@ const SignUp = () => {
             {errors.name && <span className="text-[#DB4444] text-xs">{errors.name}</span>}
           </div>
 
-          {/* Поле Email */}
           <div>
             <input 
               type="email" 
@@ -71,7 +68,6 @@ const SignUp = () => {
             {errors.email && <span className="text-[#DB4444] text-xs">{errors.email}</span>}
           </div>
 
-          {/* Поле Пароля */}
           <div>
             <input 
               type="password" 
@@ -95,5 +91,4 @@ const SignUp = () => {
   );
 };
 
-// ВОТ ЭТА СТРОКА ОЧЕНЬ ВАЖНА!
 export default SignUp;

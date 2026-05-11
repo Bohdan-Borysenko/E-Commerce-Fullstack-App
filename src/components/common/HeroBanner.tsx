@@ -34,11 +34,10 @@ const HeroBanner = () => {
     <div className="mt-10 ml-0 md:ml-10 w-full h-[340px] bg-black text-white relative">
       <Swiper
         modules={[Autoplay, Pagination, EffectFade]}
-        // effect="fade" // Раскомментируй, если хочешь плавное исчезновение вместо листания
-        loop={true} // Бесконечная прокрутка
+        loop={true} 
         autoplay={{
-          delay: 5000, // ЗАДЕРЖКА 5 СЕКУНД
-          disableOnInteraction: false, // Не останавливать после клика
+          delay: 5000, 
+          disableOnInteraction: false,
         }}
         pagination={{ clickable: true }}
         className="h-full"
@@ -60,7 +59,6 @@ const HeroBanner = () => {
                 </button>
               </div>
 
-              {/* Картинка */}
               <div className="hidden lg:flex h-full items-center justify-center pr-10">
                 <img 
                   src={banner.img} 
@@ -73,7 +71,6 @@ const HeroBanner = () => {
         ))}
       </Swiper>
 
-      {/* Стили для красных точек пагинации, как в макете */}
       <style>{`
         .swiper-pagination-bullet { background: #808080; opacity: 1; }
         .swiper-pagination-bullet-active { 

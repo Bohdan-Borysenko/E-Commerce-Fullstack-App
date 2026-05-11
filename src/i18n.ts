@@ -1,7 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-// Определяем переводы прямо здесь, чтобы исключить ошибки путей
 const resources = {
   en: {
     translation: {
@@ -27,7 +26,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: 'en', // Установим принудительно английский для теста
+    lng: 'en', 
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false 
