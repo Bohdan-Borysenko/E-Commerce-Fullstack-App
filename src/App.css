@@ -1,0 +1,19 @@
+@keyframes marqueeAnimation {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.custom-marquee {
+  display: flex !important;
+  flex-direction: row !important;
+  width: max-content !important;
+  animation: marqueeAnimation 20s linear infinite !important;
+}
+
+.custom-marquee:hover {
+  animation-play-state: paused;
+}
